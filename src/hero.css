@@ -1,0 +1,170 @@
+.hero { --unit:min(1vw,1.77svh); --stage:min(46vw,78svh); position:relative; height:100svh; min-height:540px; overflow:hidden; isolation:isolate }
+.sky,.stage,.hero-title,.sky::after { position:absolute; pointer-events:none }
+.sky,.sky::after,.specks { inset:0 }
+.sky { overflow:hidden; background:radial-gradient(ellipse 44% 66% at 50% 52%,#63251080,transparent 80%),radial-gradient(ellipse at center,#19171900 44%,#06060770 93%),#111012 }
+.light .sky { background:radial-gradient(ellipse at center,#ffc39973,transparent 65%),var(--bg) }
+.sky::after { content:""; background:url("/grain.svg") repeat; opacity:.055 }
+.specks { position:absolute; background-image:radial-gradient(1px 1px at 91% 69%,#ff7844,transparent),radial-gradient(1.2px 1.2px at 82% 27%,#ffefdf,transparent),radial-gradient(1px 1px at 38% 67%,#fff6ddad,transparent),radial-gradient(1.2px 1.2px at 4% 67%,#ffffffa8,transparent),radial-gradient(1px 1px at 62% 26%,#fff9,transparent); background-size:203px 181px,342px 307px,156px 171px,397px 374px,248px 269px; opacity:.72 }
+.light .specks {filter:invert(1)}
+.orbit { position:absolute; left:50%; top:49%; width:80vw; height:calc(30 * var(--unit)); border-radius:50%; transform:translate(-50%,-50%) rotate(-17deg); border:1px solid #ffd9bd33; mask-image:linear-gradient(90deg,black,#0008 42%,#000b 70%,black) }
+.orbit.outer { width:98vw; height:calc(36 * var(--unit)); border-color:#ffe1ca14; transform:translate(-50%,-50%) rotate(-18deg) }
+.light .orbit { border-color:#45220f38 }
+.orbit i { position:absolute; width:9px; height:9px; border-radius:50%; background:#ff7038; left:calc(85.36% - 4px); top:calc(14.64% - 5px); box-shadow:0 0 13px 2px #ff701c88 }
+.orbit i:nth-child(2) { top:calc(85.36% - 4px); left:calc(14.64% - 4px); width:6px; height:6px; background:#ffd1a3 }
+.outer i { top:calc(93.3% - 4px); left:calc(25% - 4px) }
+.spark { position:absolute; width:clamp(15px,2vw,42px); aspect-ratio:1; background:currentColor; clip-path:polygon(50% 0,54% 28%,61% 40%,74% 46%,100% 50%,74% 54%,61% 60%,54% 72%,50% 100%,46% 72%,39% 60%,26% 54%,0 50%,26% 46%,39% 40%,46% 28%); animation:glint 5s infinite ease-in-out }
+.spark.a { left:24%; top:19%; color:#ff6829 }
+.spark.b { right:17%; bottom:21%; width:1.5vw; animation-delay:-1.5s }
+.spark.c { left:37%; bottom:22%; width:1vw; animation-delay:-2.4s }
+@keyframes glint { 50% { transform:scale(.62) rotate(54deg); opacity:.62 } }
+.hero-title { top:49%; left:var(--gutter); right:var(--gutter); transform:translateY(-50%) }
+.hero-title h1 { position:relative; margin:0; font-family:var(--font-display); font-size:min(15vw,36svh); line-height:1; font-weight:400; text-transform:uppercase; letter-spacing:.008em; display:flex; justify-content:space-between; transition:opacity .5s,transform .65s }
+.hero-title h1 span { position:relative; display:block; width:2.16em; text-align:center; transform-origin:left; animation:rise .9s cubic-bezier(.18,.72,.24,1) backwards }
+.hero-title h1 span:last-child { transform-origin:right; animation-delay:.09s }
+.hero-title h1 canvas {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2.52em;height:1.68em;max-width:none;opacity:0}
+.hero-title .intro {z-index:1}
+.hero-title h1 span:has(canvas[data-live]) {color:transparent}
+.hero-title h1 canvas[data-live] {opacity:1}
+@keyframes rise { from { opacity:0; transform:translateY(18%) } }
+.intro { display:flex; justify-content:space-between; position:absolute; bottom:calc(100% + 1.5svh); width:100%; font-size:clamp(.94rem,1.25vw,1.55rem); font-weight:550; letter-spacing:-.03em; transition:opacity .35s }
+.role,.location { gap:.6em }
+.location svg { font-size:1.17em; stroke-width:1.5 }
+.location { font-variant-numeric:tabular-nums }
+.location i { width:4px; height:4px; border-radius:100%; background:var(--accent) }
+.sunburst { display:block; width:1.56em; height:1.56em; background:repeating-conic-gradient(var(--accent) 0 11deg,transparent 11deg 30deg); border-radius:50%; animation:turn 24s linear infinite }
+@keyframes turn { to {transform:rotate(360deg)} }
+.stage { top:48%; left:50%; transform:translate(-50%,-50%); width:var(--stage); aspect-ratio:1; transition:top .55s }
+.stage canvas,.poster { position:absolute; inset:0; width:100%; height:100%; display:block; animation:land .7s cubic-bezier(.22,.68,.23,1) both }
+@keyframes land { from { transform:translateY(-6%) scale(.92); opacity:0 } }
+.grab { position:absolute; inset:12% 16% 13%; border-radius:50%; cursor:grab; pointer-events:auto; touch-action:pan-y; user-select:none }
+.grab:active { cursor:grabbing }
+.underlight { position:absolute; width:48%; height:7%; bottom:5%; left:26%; background:radial-gradient(closest-side,#ff581c56,transparent); filter:blur(6px); animation:pulse 3.53s ease-in-out infinite }
+@keyframes pulse { 50% {transform:scale(.76); opacity:.53} }
+.hero-bottom { position:absolute!important; bottom:clamp(28px,5.5svh,80px); z-index:5!important; pointer-events:none }
+.hero-bottom > * { pointer-events:auto }
+.hero-bottom .accent { justify-self:end; grid-column:3 }
+.scroll { gap:11px; font-size:.875rem; color:var(--muted); font-weight:550; letter-spacing:-.014em; padding:.65rem; transition:color .2s }
+.scroll:hover { color:var(--fg) }
+.mouse { width:16px; height:24px; border:1.5px solid; border-radius:10px }
+.mouse:after { content:""; display:block; height:6px; width:2px; margin:4px auto; background:var(--accent); border-radius:999px; animation:scroll 2.2s ease-in-out infinite }
+@keyframes scroll { 66% {opacity:.3;transform:translateY(6px)} }
+.still *,.still *::after { animation-play-state:paused }
+.still .stage canvas,.still .hero-title h1 span {animation:none}
+.playing .hero-title h1 { opacity:.1; transform:scale(1.09) }
+.playing .intro,.playing .scroll { visibility:hidden }
+.playing .stage { top:43%; width:min(48vw,69svh) }
+.playing .grab { touch-action:none }
+.play-panel { position:absolute; left:50%; bottom:10%; transform:translateX(-50%); display:flex; align-items:center; flex-wrap:wrap; justify-content:center; width:max-content; max-width:92%; gap:1.1rem; z-index:7 }
+.moves { padding:5px; background:var(--surface); border:1px solid var(--line); border-radius:50px }
+.moves button { text-transform:capitalize; padding:.56rem .94rem; border-radius:99px; font-size:.95rem; font-weight:650 }
+.moves button:hover,.moves button:focus-visible { background:var(--fg); color:var(--bg) }
+.paint button { padding:6px }
+.paint button span { display:block; width:24px; height:24px; border-radius:50%; background:#ff5c23 }
+.paint button:nth-child(2) span {background:#378dff}
+.paint button:nth-child(3) span {background:#ab71ff}
+.paint button:nth-child(4) span {background:#e8e7e4}
+.paint button[aria-pressed=true] span { outline:1px solid var(--fg); outline-offset:3px }
+.play-options {gap:8px}
+.flight-cta { padding:.67rem 1rem; border-radius:29px; background:#ff642b; color:#161110; font-size:.91rem; font-weight:700; white-space:nowrap }
+.flight-cta:hover { background:#ff885a }
+.loading { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--surface); padding:1rem; border-radius:1rem }
+html:has(.flight[open]) { overflow:hidden }
+.flight { width:min(94vw,86svh,820px); max-height:96svh; border:1px solid #ffffff2b; border-radius:24px; color:#f7f5ef; background:#100e0e; margin:auto; padding:0; overflow:hidden }
+.flight::backdrop { background:#040405e8 }
+.hud { display:flex; align-items:center; justify-content:space-between; padding:12px 5%; font-size:clamp(.91rem,1.8vw,1.25rem); font-weight:650; font-variant-numeric:tabular-nums }
+.hud span:nth-child(2) { color:#ff713d }
+.hud .round { width:36px; height:36px; border-color:#fff4; color:#fff }
+.hud .round:hover { color:#111; background:white }
+.arena { aspect-ratio:1; position:relative; display:grid; place-items:center; background:radial-gradient(ellipse,#69280c99,transparent 73%),radial-gradient(1px 1px at 80% 5%,#fffb,transparent) 0 0/63px 52px,radial-gradient(1px 1px at 25% 70%,#ffe5ae,transparent) 0 0/82px 59px,#0a090b; border-top:1px solid #fff2 }
+.arena canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair }
+.launch { display:grid; justify-items:center; gap:clamp(10px,2svh,22px); text-align:center; padding:0 7% }
+.launch h2 { font:400 clamp(2.5rem,min(13vw,13svh),7rem)/1 var(--font-display); text-transform:uppercase }
+.launch p { max-width:37ch; font-size:clamp(1rem,1.4vw,1.24rem); text-wrap:balance }
+.launch span { color:#d7d6d3; font-size:.91rem }
+.instructions {position:absolute; top:calc(100% + 10px); font-size:.88rem; color:var(--muted); text-align:center}
+.camera-tools {position:absolute; top:calc(100% + 6px); display:flex; gap:6px; white-space:nowrap}
+.camera-tools button {min-height:34px; padding:0 .85rem; border:1px solid var(--line); background:var(--surface); border-radius:99px; font-size:.82rem; font-weight:650}
+.camera-tools button:is(:hover,:focus-visible) {border-color:var(--fg)}
+.camera-tools button[aria-pressed=true] {background:#ff642b; color:#161110}
+@media(max-aspect-ratio:6/5) {
+  .hero { --stage: min(47vw,67svh) }
+  .playing .stage {width:min(75vw,67svh)}
+  .intro { bottom:calc(100% + 4svh) }
+}
+@media(max-width:760px), (max-aspect-ratio: 4/5) {
+  .hero { --stage:min(78vw,38svh); min-height:540px }
+  .stage { top:49% }
+  .intro { bottom:calc(100% + 1.6svh); justify-content:center; font-size:.94rem }
+  .location { position:absolute; top:calc(100% + min(80vw,31svh) + min(53vw,25svh) + 4svh); font-size:.875rem }
+  .hero-title h1 { flex-direction:column; align-items:center; font-size:min(36vw,15.5svh); gap:min(53vw,25svh); line-height:1 }
+  .hero-title h1 span,.hero-title h1 span:last-child { transform-origin:center }
+  .orbit { width:135vw; height:44vw; transform:translate(-50%,-50%) rotate(-38deg) }
+  .orbit.outer { width:149vw; height:49vw; transform:translate(-50%,-50%) rotate(-39deg) }
+  .spark.a { left:12%; top:21% }
+  .spark.b { right:8%; bottom:32%; width:4vw }
+  .spark.c { left:17%; bottom:21%; width:3vw }
+  .hero-bottom { bottom:4svh }
+  .scroll { font-size:0; gap:0 }
+  .playing .stage { top:37%; width:min(104vw,50svh) }
+  .play-panel { width:370px; bottom:18%; gap:.6rem }
+  .flight-cta {padding:.5rem .78rem}
+  .paint button {padding:5px}
+  .paint button span {width:20px; height:20px}
+  .moves { order:-1 }
+  .moves button { padding:.5rem .8rem }
+  .play-options .round { width:36px; height:36px }
+  .instructions { font-size:.81rem; top:calc(100% + 5px) }
+}
+@media(max-height:640px) and (min-aspect-ratio: 6/5) {
+  .hero { min-height:455px; --stage: min(45vw,69svh) }
+  .hero-title h1 { flex-direction:row; font-size:min(15vw,35svh); gap:0 }
+  .hero-title {top:51%}
+  .intro { bottom:100%; justify-content:space-between }
+  .location { position:static }
+  .playing .stage { width:55svh; top:42% }
+  .play-panel { width:max-content; bottom:21%; gap:.25rem }
+  .hero-bottom { bottom:18px }
+}
+@media(min-width:761px) and (max-width:1130px) and (min-aspect-ratio:4/5) {
+  .play-panel { bottom:17%; gap:.45rem }
+  .playing .stage { top:41%; width:min(70vw,61svh) }
+}
+@media(max-width:360px) {
+  .play-panel { gap:.35rem;bottom:16% }
+  .play-panel:has(.camera-tools) {bottom:19%}
+  .play-options .round {width:39px;height:39px}
+  .instructions {font-size:.73rem}
+  .paint button { padding:4px }
+  .flight-cta {padding:.5rem .6rem;font-size:.875rem}
+  .play-options {gap:5px}
+  .hero-bottom .pill {padding-inline:.8rem}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .hero {min-height:340px;--stage:min(42vw,65svh)}
+  .hero-title {top:52%}
+  .hero-bottom {bottom:10px}
+  .playing .stage {top:36%;width:min(45vw,48svh)}
+  .play-panel {width:max-content;bottom:18%;gap:.5rem}
+  .play-panel .instructions {display:none}
+  .play-panel .moves button {font-size:.85rem; padding:.35rem .56rem}
+  .play-panel .paint button {padding:4px}
+  .play-panel .paint button span {width:19px;height:19px}
+  .play-panel .flight-cta {font-size:.8rem;padding:.48rem .63rem}
+  .play-panel .round {width:36px;height:36px}
+  .play-options {gap:5px}
+  .flight {width:min(92vw,76svh);max-height:96svh}
+  .hud {height:17svh;padding:0 4%;gap:.32em;font-size:clamp(.7rem,3.1svh,.91rem)}
+  .hud .round {width:34px;height:34px;flex:none}
+  .launch {gap:.5rem}
+  .launch h2 {font-size:1.95rem}
+  .launch p,.launch span {font-size:.78rem}
+}
+@media(max-width:620px) and (max-height:500px) and (orientation:landscape) {
+  .play-panel {width:100%;bottom:17%;gap:.14rem}
+  .playing .stage {width:37svh;top:32%}
+  .play-panel .moves {padding:1px}
+  .play-panel .moves button {font-size:.78rem; padding:.32rem .4rem}
+  .play-panel .paint button {padding:3px}
+  .play-panel .paint button span {width:16px;height:16px}
+  .play-panel .round {width:33px;height:33px}
+}

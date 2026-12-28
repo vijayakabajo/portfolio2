@@ -1,0 +1,104 @@
+/* One continuous field underneath the actual document. No scroll container. */
+#root {isolation:isolate}
+.orbit-field {
+  position:fixed;
+  pointer-events:none;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100lvh;
+  z-index:-1;
+  display:none;
+}
+.travelling .orbit-field {display:block}
+.travelling :is(#work,#about,#experience,#contact) {
+  border-color:transparent;
+  background-color:transparent;
+  overflow:clip;
+}
+.travelling .signoff {border-color:transparent}
+.travelling .hero .sky {
+  background-color:transparent;
+  mask-image:linear-gradient(black 78%,transparent);
+}
+.travelling .specks {opacity:.37}
+.travelling .hero:not(.playing,.still) {
+  --pull:var(--retreat,0);
+  --px:var(--pan-x,0);
+  --py:var(--pan-y,0);
+}
+.travelling .hero:not(.playing,.still) .stage {
+  translate:calc(var(--px) * 8px) calc(var(--pull) * 10svh + var(--py) * 6px);
+}
+.travelling .hero:not(.playing,.still) .specks {
+  translate:calc(var(--px) * -14px) calc(var(--py) * -12px + var(--pull) * 25svh);
+}
+.travelling .hero:not(.playing,.still) .orbit {
+  translate:calc(var(--px) * -18px) calc(var(--py) * -14px + var(--pull) * 12svh);
+  scale:calc(1 + var(--pull) * .56);
+}
+.travelling .hero:not(.playing,.still) .orbit.outer {
+  translate:calc(var(--px) * 25px) calc(var(--py) * 18px + var(--pull) * 19svh);
+  scale:calc(1 + var(--pull) * 1.36);
+}
+.travelling .hero:not(.playing,.still) .intro {
+  translate:calc(var(--px) * -10px) calc(var(--py) * -8px + var(--pull) * -6svh);
+}
+.travelling .hero:not(.playing,.still) h1 span {
+  --direction:-1;
+  translate:calc(var(--pull) * var(--direction) * 19vw - var(--px) * 6px) calc(var(--pull) * -5svh - var(--py) * 5px);
+  rotate:y calc(var(--pull) * var(--direction) * 41deg);
+}
+.travelling .hero:not(.playing,.still) h1 span:last-child {--direction:1}
+.travelling .hero:not(.playing,.still) .spark {
+  translate:calc(var(--px) * 37px) calc(var(--pull) * -19svh + var(--py) * 27px);
+}
+.travelling .hero:not(.playing,.still) .spark.b {
+  translate:calc(var(--px) * -26px) calc(var(--pull) * 15svh + var(--py) * -26px);
+}
+
+.travelling .display {
+  --pitch:65deg;
+  --rise:.46em;
+}
+.travelling .display i {
+  --enter:clamp(0,calc(var(--arrival,0)*1.38 - (1 - var(--delay))*.38),1);
+  --leave:var(--departure,0);
+  transform-origin:50% 74%;
+  transform:perspective(720px)
+    translateY(calc((var(--enter) - var(--leave)*.45) * var(--rise)))
+    rotateX(calc((var(--enter) - var(--leave)*.52) * var(--pitch)))
+    rotateZ(calc(var(--enter) * 6deg));
+  opacity:calc(1 - var(--enter)*.73 - var(--leave)*.36);
+}
+.travelling .display b:last-child i:last-child {
+  translate:calc(var(--arrival,0)*.82em) calc(var(--arrival,0)*-.66em);
+}
+.travelling .sign-art {transform-origin:center bottom}
+.travelling .scene-space::before {
+  translate:calc(var(--depth,0)*-8%) calc(var(--depth,0)*14%);
+}
+.travelling .desk .scene-space::after {
+  translate:calc(var(--depth,0)*-12%) calc(var(--depth,0)*18%);
+  rotate:calc(var(--depth,0)*-14deg);
+}
+.travelling .rocket .scene-space::after {
+  translate:0 calc(var(--depth,0)*19%);
+  rotate:calc(var(--depth,0)*46deg);
+}
+.travelling .exhibit::after {
+  translate:0 calc(var(--depth,0)*15%);
+  scale:1.36;
+  rotate:calc(var(--depth,0)*14deg);
+}
+.travelling :is(.project-list,.studio-copy,.career-path,#role-detail):focus-within {
+  translate:none!important;
+  opacity:1!important;
+}
+@media(max-width:760px),(pointer:coarse){
+  .travelling .display {--pitch:42deg; --rise:.28em}
+  .travelling .hero:not(.playing,.still) {--pull:calc(var(--retreat,0)*.72)}
+}
+@media(prefers-reduced-motion:reduce){
+  .orbit-field {display:none}
+}
